@@ -1,4 +1,4 @@
-# CLAUDE.md — Multi-team NHL streak game
+# CLAUDE.md — DidTheyHockey (multi-team NHL streak game)
 
 ## What this is
 A browser game covering all 32 NHL teams. Each team has its own page
@@ -18,7 +18,8 @@ plain text are fine.
 1. **Guest-first.** The full game works with no login. Accounts (Phase 2) only
    *add* persistence; they never gate play.
 2. **Site name is one config constant.** `SITE_NAME` in `web/app/lib/config.ts`,
-   referenced everywhere. The public brand is still TBD — never hardcode a name.
+   referenced everywhere. The public brand is DidTheyHockey (didtheyhockey.com) —
+   never hardcode it.
 3. **One shared answer-check module.** `playedForTeam(player, teamCode)` in
    `web/app/lib/players.ts` is the ONLY place "did they play for X?" is decided.
    This is what lets it move server-side later (cheat-proof leaderboards, 1v1).
@@ -35,8 +36,8 @@ plain text are fine.
 Phase status: **Phases 1–2 built.** Phase 1 = scaffold + port + parameterize.
 Phase 2 = optional accounts + personal stats (Supabase, Google + magic-link),
 non-intrusive and **dormant until Supabase env vars are set** — see below.
-Phases 3–6 (leaderboards, custom domain/SEO + Leafs Legend cutover, monetization,
-1v1) are NOT built yet — see BUILD_PLAN.md and check in before starting each.
+The custom domain is live. Leaderboards, the Leafs Legend cutover, ads and 1v1 are
+NOT built yet — see BUILD_PLAN.md and check in before starting each.
 
 ### Phase 2 — accounts + stats (Supabase)
 - Optional sign-in only; **guest play is never gated** (principle 1). With no
@@ -56,14 +57,14 @@ Phases 3–6 (leaderboards, custom domain/SEO + Leafs Legend cutover, monetizati
 
 ## Stack
 - Web: Next.js (App Router) + React + TypeScript + Tailwind. Static / client-side.
-  Per-team pages are statically generated (`generateStaticParams`). Deploy on
-  Vercel with Root Directory = `web`.
+  Per-team pages are statically generated (`generateStaticParams`). Deployed on
+  Railway from `web`.
 - ETL: Python, stdlib only. One-time scripts that build the dataset — not part of
   the runtime. The game NEVER calls a live API at runtime.
 - Live streak in React state; best streak in localStorage (key
   `rinkstreak.best.<team>.<mode>.<era>`).
-- No FastAPI / Supabase yet. Added in Phase 2 for optional accounts, and only
-  goes server-authoritative when competitive leaderboards / 1v1 need it.
+- Supabase handles optional accounts only. No separate backend; go
+  server-authoritative only when competitive leaderboards / 1v1 need it.
 
 ## Data — read before touching anything data-related
 The game ships a pre-built static dataset at `web/public/players.json` and never
